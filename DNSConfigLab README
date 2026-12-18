@@ -1,0 +1,49 @@
+Windows DNS Configuration Troubleshooting
+Project Overview
+This project demonstrates the simulation, diagnosis, and resolution of a DNS configuration failure on a Windows Virtual Machine using PowerShell
+
+The purpose of this lab was to replicate a realistic IT help-desk scenario in which a user is connected to Wi-Fi but cannot access websites due to an incorrect DNS Server Configuration.
+
+Skills Demonstrated
+-Windows Powershell
+-DNS Troubleshooting
+-IPv4 Networking
+-Network Connectivity Testing
+-DNS Config Management
+-Technical Documentation
+
+Simulated Scenario: A user reports that their computer is connected to Wi-Fi but cannot access websites.
+
+An intentionally invalid DNS server address (192.0.2.1) was configured to simulate a DNS resolution failure.
+
+TOOLS USED:
+- 2025 Windows Server With Windows 11 GUI
+- Windows PowerShell
+- nslookup
+- ping
+- Test-NetConnection
+- Get-DnsClientServerAddress
+
+TROUBLESHOOTING PROCESS
+1. Identified Network Configuration
+- Get-NetAdapter
+- Get DnsClientServerAddress
+2. Diagnose DNS Failure
+- nslookup google.com (Returned Timeout)
+3. Test Network Configuration
+- ping 1.1.1.1
+- Test-NetConnection 1.1.1.1 -Port 443
+
+RESOLVING THE ISSUE
+1. Restored the network adapters DNS config to automatic assignment
+- Set-DnsClientServerAddress -InterfaceAlias "Ethernet" -ResetServerAddresses
+
+VERIFY RESOLUTION
+- nslookup google.com (Returned Response)
+
+CONCLUSION
+Successfully simulated and investigated a DNS configuration failure using Windows PowerShell
+
+This project provided practical experience with DNS resolution, network diagnostics, Windows network configuration, and systematic IT Troubleshooting.
+
+PROJECT TYPE: Personal IT Help Desk Lab
